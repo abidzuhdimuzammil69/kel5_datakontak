@@ -1,25 +1,29 @@
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
+import javax.swing.*;
+import controller.KontakController;
+import view.KontakFrame;
 
-import com.formdev.flatlaf.intellijthemes.FlatLightFlatIJTheme;
-import controller.MahasiswaController;
-import view.MahasiswaFrame;
-
-public class EduCoreApp{
-
+public class EduCoreApp {
     public static void main(String[] args) {
+        // Set look and feel
         try {
-            UIManager.setLookAndFeel(new FlatLightFlatIJTheme());
-        } catch (Exception ex) {
-            System.err.println("Gagal mengatur tema FlatLaf");
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            System.err.println("Error setting look and feel: " + e.getMessage());
         }
-
+        
+        // Run application
         SwingUtilities.invokeLater(() -> {
-            MahasiswaFrame frame = new MahasiswaFrame();
-            new MahasiswaController(frame);
-            frame.setVisible(true);
+            try {
+                KontakFrame frame = new KontakFrame();
+                new KontakController(frame);
+                frame.setVisible(true);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, 
+                    "Failed to start application: " + e.getMessage(), 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+                e.printStackTrace();
+            }
         });
     }
-
 }
-

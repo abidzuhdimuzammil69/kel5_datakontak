@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/realtime_db" +
+    private static final String URL = "jdbc:mysql://localhost:3306/kontak_db" +
             "?serverTimezone=Asia/Jakarta&nullCatalogMeansCurrent=true";
     private static final String USERNAME = "root";
     private static final String PASSWORD = "";
@@ -19,6 +19,7 @@ public class DatabaseConnection {
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            throw new RuntimeException("Failed to connect to database: " + e.getMessage());
         }
         return connection;
     }
